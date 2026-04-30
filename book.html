@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Book a Service — JK Pride Auto Service · Port Coquitlam</title>
+<meta name="description" content="Book your auto service online. Tell us your vehicle, what's wrong, and we'll call you right back. 5% off first service. Korean & English." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Booking layout */
+  .book-wrap { padding: 48px 0 80px; }
+  .book-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+
+  /* Step indicator */
+  .steps { display: flex; gap: 8px; margin-bottom: 28px; }
+  .step {
+    flex: 1; padding: 14px 16px;
+    background: #fff; border: 1.5px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600; color: var(--dim);
+    transition: all 150ms;
+  }
+  .step .n {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--bg-2); color: var(--dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .step.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .step.active .n { background: var(--yellow); color: var(--ink); }
+  .step.done { background: var(--good-soft); color: var(--ink); border-color: var(--good); }
+  .step.done .n { background: var(--good); color: #fff; }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 32px;
+  }
+  .card h2 { font-size: 26px; margin-bottom: 6px; }
+  .card .lede { color: var(--ink-2); font-size: 15px; margin-bottom: 24px; }
+
+  /* Form */
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; color: var(--ink); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 15.5px;
+    font-family: inherit;
+    color: var(--ink);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 100ms, background 100ms;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); background: #fffef5; }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .field .hint { font-size: 13px; color: var(--dim); margin-top: 6px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Vehicle picker pills */
+  .picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .picker-grid button {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 14px; font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    border-radius: 4px;
+    transition: all 100ms;
+  }
+  .picker-grid button:hover { border-color: var(--ink); background: var(--bg-2); }
+  .picker-grid button.active { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+
+  /* Compatibility result */
+  .compat {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 2px solid var(--good);
+    background: var(--good-soft);
+    display: flex; align-items: center; gap: 14px;
+    border-radius: 4px;
+    animation: pop-in 240ms cubic-bezier(.2,.9,.3,1.3);
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.95) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .compat .check {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--good); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .compat .body strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
+  .compat .body small { font-size: 13.5px; color: var(--ink-2); }
+
+  /* Service chips */
+  .svc-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .svc-chips label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px; font-weight: 600;
+    transition: all 100ms;
+    text-transform: none; letter-spacing: 0;
+    margin-bottom: 0;
+  }
+  .svc-chips label:hover { border-color: var(--ink); }
+  .svc-chips label.checked { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+  .svc-chips input { width: auto; margin: 0; accent-color: var(--ink); }
+
+  /* Submit */
+  .submit-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .submit-row .promo {
+    flex: 1;
+    background: var(--yellow); color: var(--ink);
+    padding: 12px 16px; border: 2px solid var(--ink);
+    font-size: 13.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 240px;
+  }
+  .submit-row .promo .pct { font-size: 22px; font-weight: 800; }
+
+  /* Aside (sticky help card) */
+  aside.help { position: sticky; top: 100px; }
+  aside.help .panel {
+    background: var(--ink); color: #fff;
+    border: 2px solid var(--ink);
+    padding: 28px;
+  }
+  aside.help h3 { font-size: 20px; margin-bottom: 6px; color: var(--yellow); }
+  aside.help p { color: rgba(255,255,255,0.8); font-size: 14.5px; line-height: 1.55; margin-bottom: 16px; }
+  aside.help .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  aside.help .row .ico {
+    width: 34px; height: 34px; border-radius: 6px;
+    background: rgba(255,255,255,0.08); color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  aside.help .row .meta { line-height: 1.3; flex: 1; }
+  aside.help .row .meta small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+  aside.help .row .meta strong { display: block; font-size: 15px; }
+
+  /* Success state */
+  .success {
+    background: #fff; border: 2px solid var(--good);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 48px;
+    text-align: center;
+  }
+  .success .big-check {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--good); color: #fff;
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success h2 { font-size: 32px; margin-bottom: 12px; }
+  .success p { font-size: 16px; color: var(--ink-2); max-width: 480px; margin: 0 auto 12px; }
+  .success .summary {
+    margin: 28px auto 0;
+    max-width: 480px; text-align: left;
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 18px 22px;
+  }
+  .success .summary div { padding: 6px 0; font-size: 14px; }
+  .success .summary div small { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); margin-right: 8px; font-size: 11px; }
+
+  @media (max-width: 980px) {
+    .book-grid { grid-template-columns: 1fr; }
+    aside.help { position: static; }
+    .picker-grid { grid-template-columns: repeat(3, 1fr); }
+    .svc-chips { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .picker-grid { grid-template-columns: 1fr 1fr; }
+    .svc-chips { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+    .steps { flex-wrap: wrap; }
+    .step { font-size: 12px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap row">
+    <div class="strip">
+      <span>📍 1380 Dominion Ave, Port Coquitlam</span>
+      <span class="dot">·</span>
+      <span>Mon–Sat · 9–6</span>
+      <span class="dot">·</span>
+      <span class="kr">한국어 가능</span>
+    </div>
+    <div class="strip"><a href="tel:+17783571380">📞 (778) 357-1380</a></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap row">
+    <a href="index.html" class="logo">
+      <div class="mark">JK</div>
+      <div class="name">JK Pride Auto<small>Port Coquitlam · Family-run</small></div>
+    </a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="book.html" class="active">Book</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="tel:+17783571380">Call</a>
+      <a class="btn btn-yellow btn-sm" href="#book-form">Start booking</a>
+    </div>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="wrap">
+    <div class="crumb">Home · Book a service</div>
+    <h1>Book online. We'll call you right back.</h1>
+    <p>Pick your vehicle, tell us what's going on, and we'll confirm your appointment by phone — usually within an hour during business hours.</p>
+  </div>
+</section>
+
+<section class="book-wrap">
+  <div class="wrap book-grid">
+    <main>
+      <!-- Step indicator -->
+      <div class="steps">
+        <div class="step active" id="stepInd1"><div class="n">1</div>Your vehicle</div>
+        <div class="step" id="stepInd2"><div class="n">2</div>What's the issue?</div>
+        <div class="step" id="stepInd3"><div class="n">3</div>Your details</div>
+      </div>
+
+      <form id="book-form" class="card" onsubmit="return submitBooking(event)">
+
+        <!-- ─── STEP 1: VEHICLE ─── -->
+        <section data-step="1">
+          <h2>Tell us about your vehicle</h2>
+          <p class="lede">We work on all makes & models. Pick yours and we'll confirm compatibility.</p>
+
+          <div class="field">
+            <label>Make</label>
+            <div class="picker-grid" id="makeGrid">
+              <button type="button" data-make="Honda">Honda</button>
+              <button type="button" data-make="Toyota">Toyota</button>
+              <button type="button" data-make="Hyundai">Hyundai</button>
+              <button type="button" data-make="Kia">Kia</button>
+              <button type="button" data-make="Mazda">Mazda</button>
+              <button type="button" data-make="Nissan">Nissan</button>
+              <button type="button" data-make="Subaru">Subaru</button>
+              <button type="button" data-make="Ford">Ford</button>
+              <button type="button" data-make="Chevrolet">Chevrolet</button>
+              <button type="button" data-make="BMW">BMW</button>
+              <button type="button" data-make="Mercedes">Mercedes</button>
+              <button type="button" data-make="Audi">Audi</button>
+              <button type="button" data-make="Volkswagen">VW</button>
+              <button type="button" data-make="Porsche">Porsche</button>
+              <button type="button" data-make="Acura">Acura</button>
+              <button type="button" data-make="Other">Other / EV</button>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Model</label>
+              <input type="text" id="model" placeholder="e.g. Civic, Sonata, 3-series" />
+            </div>
+            <div class="field">
+              <label>Year</label>
+              <select id="year">
+                <option value="">Select year…</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="compatBox" style="display:none;">
+            <div class="compat">
+              <div class="check">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="body">
+                <strong id="compatTitle">Yes — we service this vehicle.</strong>
+                <small id="compatSub">All parts, diagnostics, and warranty work supported in-shop.</small>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top: 24px;">
+            <button type="button" class="btn btn-yellow" onclick="goStep(2)">Continue →</button>
+          </div>
+        </section>
+
+        <!-- ─── STEP 2: ISSUE ─── -->
+        <section data-step="2" style="display:none;">
+          <h2>What's going on with the car?</h2>
+          <p class="lede">Pick what applies, and add notes if anything specific is happening.</p>
+
+          <div class="field">
+            <label>Service needed</label>
+            <div class="svc-chips" id="svcChips">
+              <label><input type="checkbox" value="Oil change"> Oil change</label>
+              <label><input type="checkbox" value="Brakes"> Brakes</label>
+              <label><input type="checkbox" value="Tires"> Tires</label>
+              <label><input type="checkbox" value="Alignment"> Alignment</label>
+              <label><input type="checkbox" value="Check engine"> Check-engine light</label>
+              <label><input type="checkbox" value="Diagnostics"> Diagnostics</label>
+              <label><input type="checkbox" value="Suspension"> Suspension / steering</label>
+              <label><input type="checkbox" value="Exhaust"> Muffler / exhaust</label>
+              <label><input type="checkbox" value="Inspection"> Safety inspection</label>
+              <label><input type="checkbox" value="Tune-up"> Tune-up</label>
+              <label><input type="checkbox" value="A/C"> A/C / heating</label>
+              <label><input type="checkbox" value="Other"> Other / not sure</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Describe the issue (optional)</label>
+            <textarea id="notes" placeholder="e.g. Brakes squeak when cold. Started about a week ago. Drives fine otherwise."></textarea>
+            <div class="hint">Smell, sound, when it happens, what dashboard light is on — anything helps.</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-top: 24px;">
+            <button type="button" class="btn btn-ghost" onclick="goStep(1)">← Back</button>
+            <button type="button" class="btn btn-yellow" onclick="goStep(3)">Continue →</button>
+          </div>
+        </section>
+
+        <!-- ─── STEP 3: DETAILS ─── -->
+        <section data-step="3" style="display:none;">
+          <h2>Where can we reach you?</h2>
+          <p class="lede">We'll call you back to confirm your appointment time. Usually within an hour during business hours.</p>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Your name</label>
+              <input type="text" id="name" placeholder="First and last" required />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" id="phone" placeholder="(778) 555-1234" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Email (optional)</label>
+              <input type="email" id="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label>Preferred time</label>
+              <select id="when">
+                <option value="ASAP — call me today">ASAP — call me today</option>
+                <option value="Tomorrow">Tomorrow</option>
+                <option value="This week">Anytime this week</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Specific time">I'll discuss on the phone</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Preferred language</label>
+            <div class="svc-chips" style="grid-template-columns: 1fr 1fr;">
+              <label><input type="radio" name="lang" value="English" checked> English</label>
+              <label><input type="radio" name="lang" value="Korean"> 한국어 (Korean)</label>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <div class="promo">
+              <div class="pct">5%</div>
+              <div>First-service discount applied automatically for new customers.</div>
+            </div>
+            <button type="submit" class="btn btn-yellow" style="font-size: 16px; padding: 16px 24px;">Send booking request →</button>
+          </div>
+
+          <div style="display:flex; justify-content:flex-start; margin-top: 18px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="goStep(2)">← Back</button>
+          </div>
+        </section>
+
+        <!-- ─── SUCCESS STATE ─── -->
+        <section data-step="success" style="display:none;">
+          <div class="success">
+            <div class="big-check">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Got it — we'll be in touch.</h2>
+            <p>Thanks <strong id="successName">friend</strong>. We've passed your details to the team and someone will call you back to confirm your appointment.</p>
+            <p style="font-size: 14px; color: var(--dim);">Need it sooner? Call us directly at <a href="tel:+17783571380" style="color:var(--ink); font-weight: 700; border-bottom: 2px solid var(--yellow);">(778) 357-1380</a>.</p>
+            <div class="summary" id="summary"></div>
+            <a class="btn btn-dark" style="margin-top: 24px;" href="index.html">Back to home</a>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <aside class="help">
+      <div class="panel">
+        <h3>Prefer to call?</h3>
+        <p>We've been doing this a while. Sometimes a phone call is fastest — describe what's going on, we'll quote and book you in.</p>
+        <div class="row">
+          <div class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3h3l1.5 4-2 1.5a9 9 0 0 0 4 4L11 10.5l4 1.5v3a1 1 0 0 1-1 1A12 12 0 0 1 2 4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div class="meta"><small>Call</small><strong><a href="tel:+17783571380">(778) 357-1380</a></strong></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5h12v8H2zM2 5l6 4 6-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="meta"><small>Text appointments</small><strong><a href="tel:+17789180537">(778) 918-0537</a></strong></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="meta"><small>Hours</small><strong>Mon–Sat · 9–6</strong></div>
+        </div>
+        <p style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15);" class="kr">한국어로 편하게 문의하세요. 사장님이 한국 분이세요.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a href="index.html" class="logo">
+          <div class="mark">JK</div>
+          <div class="name">JK Pride Auto<small>You drive it · We fix it</small></div>
+        </a>
+        <p class="blurb">Family-run independent auto repair in Port Coquitlam, BC.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>1380 Dominion Ave</li><li>Port Coquitlam, BC</li><li style="margin-top:10px;">Mon–Sat · 9–6</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+17783571380">(778) 357-1380</a></li><li><a href="tel:+17789180537">(778) 918-0537</a></li></ul></div>
+      <div><h4>Service area</h4><ul><li>Port Coquitlam · Coquitlam</li><li>Port Moody · Burnaby</li><li>Maple Ridge · Pitt Meadows</li></ul></div>
+    </div>
+    <div class="copy"><div>© 2026 JK Pride Auto Service.</div><div>You drive it · We fix it · 한국어 가능</div></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="primary" href="tel:+17783571380">📞 Call</a>
+  <a href="#book-form">Book</a>
+  <a href="javascript:void(0)" onclick="openChat()">💬 Chat</a>
+</div>
+
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Open chat">
+  <span class="pulse"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat">
+  <div class="chat-head">
+    <div class="av">JK</div>
+    <div class="meta"><strong>JK Pride · Service desk</strong><small>Online · EN / 한국어</small></div>
+    <button class="close-btn" onclick="closeChat()" aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick-replies" id="chatQuickReplies"></div>
+  <form class="chat-input" id="chatForm" onsubmit="return sendChat(event)">
+    <input id="chatInput" placeholder="Type in English or 한국어…" autocomplete="off"/>
+    <button type="submit" aria-label="Send"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-5-5 12-2-5-5-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  </form>
+  <div class="chat-foot">AI-assisted · Bookings confirmed by our team</div>
+</div>
+
+<script src="chat.js"></script>
+<script>
+  // ── Year dropdown
+  const yearSel = document.getElementById('year');
+  const thisYear = new Date().getFullYear();
+  for (let y = thisYear + 1; y >= 1990; y--) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    yearSel.appendChild(opt);
+  }
+
+  // ── Make picker
+  let selectedMake = null;
+  document.querySelectorAll('#makeGrid button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#makeGrid button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedMake = btn.dataset.make;
+      checkCompat();
+    };
+  });
+  document.getElementById('model').addEventListener('input', checkCompat);
+  document.getElementById('year').addEventListener('change', checkCompat);
+
+  function checkCompat() {
+    const model = document.getElementById('model').value.trim();
+    const year = document.getElementById('year').value;
+    const box = document.getElementById('compatBox');
+    if (selectedMake && model && year) {
+      const yearNum = parseInt(year);
+      let title = `Yes — we service the ${year} ${selectedMake} ${model}.`;
+      let sub = 'Diagnostics, parts, repairs, and warranty work all supported in-shop.';
+      if (selectedMake === 'Other') {
+        title = `Got it — we'll handle your ${year} ${model}.`;
+        sub = 'We work on EVs, hybrids, classic cars, and unusual makes too. Tell us more on the next step.';
+      } else if (['BMW','Mercedes','Audi','Porsche'].includes(selectedMake)) {
+        sub = 'European specialty service — same diagnostic tools as the dealer, without dealer pricing.';
+      } else if (['Hyundai','Kia'].includes(selectedMake)) {
+        sub = 'Korean models are our specialty — and we can talk you through it in 한국어 too.';
+      } else if (yearNum < 2000) {
+        sub = 'Yes — we work on older vehicles. Bring it in and we\'ll take a look.';
+      }
+      document.getElementById('compatTitle').textContent = title;
+      document.getElementById('compatSub').textContent = sub;
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  // ── Service chips
+  document.querySelectorAll('#svcChips input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.parentElement.classList.toggle('checked', cb.checked);
+    });
+  });
+  document.querySelectorAll('input[name="lang"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll('input[name="lang"]').forEach(rr => rr.parentElement.classList.toggle('checked', rr.checked));
+    });
+  });
+  document.querySelector('input[name="lang"]:checked').parentElement.classList.add('checked');
+
+  // ── Steps
+  function goStep(n) {
+    document.querySelectorAll('[data-step]').forEach(s => s.style.display = 'none');
+    document.querySelector(`[data-step="${n}"]`).style.display = 'block';
+    [1,2,3].forEach(i => {
+      const ind = document.getElementById('stepInd' + i);
+      ind.classList.remove('active', 'done');
+      if (i < n) ind.classList.add('done');
+      if (i === n) ind.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Submit
+  function submitBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !phone) return false;
+    const services = [...document.querySelectorAll('#svcChips input:checked')].map(c => c.value).join(', ');
+    const lang = document.querySelector('input[name="lang"]:checked').value;
+    const summary = `
+      <div><small>Vehicle</small>${document.getElementById('year').value} ${selectedMake || ''} ${document.getElementById('model').value}</div>
+      <div><small>Service</small>${services || 'To discuss'}</div>
+      <div><small>Preferred</small>${document.getElementById('when').value} · in ${lang}</div>
+      <div><small>Contact</small>${name} · ${phone}</div>
+    `;
+    document.getElementById('successName').textContent = name.split(' ')[0];
+    document.getElementById('summary').innerHTML = summary;
+    document.querySelectorAll('[data-step]').forEach(s => s.style.display = 'none');
+    document.querySelector('[data-step="success"]').style.display = 'block';
+    document.querySelectorAll('.steps').forEach(el => el.style.display = 'none');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      window.location.href = 'https://drivyn.ca';
+    }, 1800);
+    return false;
+  }
+</script>
+</body>
+</html>

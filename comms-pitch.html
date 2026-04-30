@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Customer Communications Pitch — JK Pride Auto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: var(--bg-2); }
+  .deck-wrap { padding: 56px 0 80px; }
+  .deck-intro h1 { font-size: clamp(34px, 4.5vw, 52px); margin-bottom: 12px; }
+  .deck-intro p { color: var(--ink-2); font-size: 17px; max-width: 640px; margin-bottom: 32px; }
+  .deck-intro .pill {
+    display: inline-block; padding: 5px 10px;
+    background: var(--yellow); color: var(--ink);
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    margin-bottom: 16px;
+  }
+
+  .slide {
+    background: #fff; border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .slide-head {
+    background: var(--ink); color: #fff;
+    padding: 24px 32px;
+    border-bottom: 4px solid var(--yellow);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .slide-head .num {
+    font-family: var(--mono);
+    font-size: 12px; color: var(--yellow);
+    letter-spacing: 0.15em;
+  }
+  .slide-head h2 { font-size: 26px; line-height: 1.15; flex: 1; min-width: 240px; }
+  .slide-head .tag {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+    background: var(--yellow); color: var(--ink); padding: 5px 10px;
+  }
+  .slide-body { padding: 36px; }
+  .slide-body .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start; }
+  .slide-body h3 { font-size: 18px; margin-bottom: 8px; }
+  .slide-body p { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; margin-bottom: 12px; }
+  .slide-body ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  .slide-body ul li {
+    padding: 6px 0 6px 22px; position: relative;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .slide-body ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--yellow); font-weight: 700;
+  }
+
+  /* ── Phone mockup ── */
+  .phone {
+    background: #1c1c1e;
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .phone .screen {
+    background: #f1f1f3;
+    border-radius: 28px;
+    overflow: hidden;
+    height: 540px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .phone .status {
+    background: #f1f1f3; padding: 14px 22px 8px;
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 700; color: #000;
+  }
+  .phone .conv-head {
+    padding: 10px 14px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+  }
+  .phone .conv-head .av {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--yellow); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px;
+    border: 1.5px solid var(--ink);
+  }
+  .phone .conv-head .meta { line-height: 1.2; flex: 1; }
+  .phone .conv-head .meta strong { font-size: 14px; }
+  .phone .conv-head .meta small { font-size: 11px; color: #6a6a6e; display: block; }
+  .phone .conv-body {
+    flex: 1; overflow-y: auto;
+    padding: 14px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .phone .timestamp { text-align: center; font-size: 10.5px; color: #8e8e93; margin: 8px 0 4px; font-weight: 600; }
+  .phone .bubble {
+    max-width: 80%; padding: 8px 12px;
+    border-radius: 18px;
+    font-size: 14.5px; line-height: 1.35;
+    word-wrap: break-word;
+  }
+  .phone .bubble.them { background: #e9e9eb; color: #000; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .phone .bubble.us { background: #34c759; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .phone .bubble.shop { background: #007aff; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .phone .input {
+    padding: 10px 14px;
+    border-top: 0.5px solid rgba(0,0,0,0.12);
+    background: rgba(255,255,255,0.85);
+    font-size: 13px; color: #8e8e93;
+  }
+  .phone .input span { background: #fff; border: 1px solid rgba(0,0,0,0.1); padding: 7px 14px; border-radius: 18px; display: block; }
+  .missed-banner {
+    margin: 0 0 8px;
+    background: #ffe5e5; border: 1px solid #ff453a;
+    color: #c4392c;
+    padding: 10px 14px;
+    font-size: 12.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    border-radius: 8px;
+  }
+  .missed-banner .x {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #ff453a; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* ── Email mockup ── */
+  .email {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .email-bar {
+    background: #f4f4f1;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 6px; align-items: center;
+  }
+  .email-bar .dot { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .email-bar .dot:nth-child(2) { background: #febc2e; }
+  .email-bar .dot:nth-child(3) { background: #28c840; }
+  .email-bar .lbl { margin-left: 12px; font-size: 12px; color: var(--dim); font-family: var(--mono); }
+  .email-meta {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    background: #fafaf7;
+  }
+  .email-meta .from { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .email-meta .from .av {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--yellow); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px;
+    border: 1.5px solid var(--ink);
+  }
+  .email-meta .from .who { line-height: 1.3; flex: 1; }
+  .email-meta .from .who strong { display: block; font-size: 14.5px; }
+  .email-meta .from .who small { font-size: 12.5px; color: var(--dim); }
+  .email-meta h3 { font-size: 19px; line-height: 1.3; }
+  .email-meta .recv {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px;
+    font-size: 12px; color: var(--dim);
+  }
+  .email-meta .recv strong { color: var(--ink); font-weight: 600; }
+  .email-body { padding: 26px 28px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+  .email-body p { margin-bottom: 14px; color: var(--ink-2); }
+  .email-body strong { color: var(--ink); }
+  .email-body .cta {
+    display: inline-block; margin: 8px 0;
+    padding: 12px 22px;
+    background: var(--yellow); color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: 700; font-size: 14px;
+    text-decoration: none;
+  }
+  .email-body .submission {
+    background: var(--bg); border-left: 3px solid var(--yellow);
+    padding: 16px 18px;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .email-body .submission div { display: flex; padding: 4px 0; }
+  .email-body .submission div small {
+    width: 110px; flex-shrink: 0;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--dim); font-size: 11px; padding-top: 2px;
+  }
+  .email-body .submission div strong { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  .email-body .signoff { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+  .email-body .status-row {
+    display: flex; gap: 8px; align-items: center;
+    background: var(--good-soft); border: 1.5px solid var(--good);
+    padding: 12px 16px; border-radius: 6px;
+    font-size: 14px; color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .email-body .status-row .check {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--good); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .legend {
+    margin: 20px 0 0; font-size: 13px; color: var(--dim);
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .legend strong { color: var(--ink); font-weight: 700; }
+
+  @media (max-width: 980px) {
+    .slide-body { padding: 24px; }
+    .slide-body .grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap row">
+    <div class="strip">
+      <span>📍 1380 Dominion Ave, Port Coquitlam</span>
+      <span class="dot">·</span>
+      <span>Mon–Sat · 9–6</span>
+      <span class="dot">·</span>
+      <span class="kr">한국어 가능</span>
+    </div>
+    <div class="strip"><a href="tel:+17783571380">📞 (778) 357-1380</a></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap row">
+    <a href="index.html" class="logo">
+      <div class="mark">JK</div>
+      <div class="name">JK Pride Auto<small>Port Coquitlam · Family-run</small></div>
+    </a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="book.html">Book</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="tel:+17783571380">Call</a>
+      <a class="btn btn-yellow btn-sm" href="book.html">Book service</a>
+    </div>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="wrap">
+    <div class="crumb">Internal · Customer comms pitch</div>
+    <h1>How we follow up — every time.</h1>
+    <p>Five touchpoints customers see when they contact JK Pride. Built so no lead is dropped, no question is missed, and every booking gets confirmed. Mocked up for review.</p>
+  </div>
+</section>
+
+<section class="deck-wrap">
+  <div class="wrap">
+
+    <!-- ─── SLIDE 1 — MISSED CALL TEXT BACK ─── -->
+    <div class="slide">
+      <div class="slide-head">
+        <span class="num">01 / 05</span>
+        <h2>Missed-call → automatic text back</h2>
+        <span class="tag">SMS · Auto</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid">
+          <div>
+            <h3>What it does</h3>
+            <p>If a customer calls and we can't pick up — they're under a hood, on the phone, on a test drive — they get a friendly text within 30 seconds so the lead doesn't go cold.</p>
+            <ul>
+              <li>Sent automatically from (778) 918-0537</li>
+              <li>Customer can reply directly to book or describe issue</li>
+              <li>Bilingual auto-reply if number recognized as Korean</li>
+              <li>Recovers ~30% of missed-call leads</li>
+            </ul>
+            <div class="legend"><strong>Trigger:</strong> Unanswered call to (778) 357-1380</div>
+          </div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>9:41</span><span>•••</span></div>
+              <div class="conv-head">
+                <div class="av">JK</div>
+                <div class="meta"><strong>JK Pride Auto</strong><small>(778) 918-0537</small></div>
+              </div>
+              <div class="conv-body">
+                <div class="missed-banner"><div class="x">!</div> Missed call · 9:39 AM</div>
+                <div class="timestamp">TODAY · 9:40 AM</div>
+                <div class="bubble shop"><span class="kr">안녕하세요!</span> Hi there — sorry we missed your call. We're with another custmer right now.</div>
+                <div class="bubble shop" style="margin-top: 2px;">*customer — apologies, haven't had my coffee yet ☕😅 Reply with what you need (oil, brakes, check-engine) and we'll get right back to you. Or call (778) 357-1380.</div>
+                <div class="timestamp">9:42 AM</div>
+                <div class="bubble them">Haha no worries 😄 Brakes are squealing on my Civic — when could you take a look this week?</div>
+              </div>
+              <div class="input"><span>iMessage</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLIDE 2 — BOOKING SUBMISSION CONFIRMATION (CUSTOMER EMAIL) ─── -->
+    <div class="slide">
+      <div class="slide-head">
+        <span class="num">02 / 05</span>
+        <h2>Booking received → instant confirmation email</h2>
+        <span class="tag">Email · Customer</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid">
+          <div>
+            <h3>What it does</h3>
+            <p>The second a customer hits "Send booking request" on the site, they get an instant confirmation in their inbox so they know we got it — and what we'll do next.</p>
+            <ul>
+              <li>Sent within 30 seconds of form submit</li>
+              <li>Recaps what they submitted so they can verify it</li>
+              <li>Sets expectation for callback timing</li>
+              <li>Provides a fast-track callback link</li>
+            </ul>
+            <div class="legend"><strong>Trigger:</strong> Form submission on book.html</div>
+          </div>
+          <div class="email">
+            <div class="email-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span class="lbl">inbox · daniel.m@gmail.com</span></div>
+            <div class="email-meta">
+              <div class="from">
+                <div class="av">JK</div>
+                <div class="who"><strong>JK Pride Auto Service</strong><small>service@jkprideauto.com</small></div>
+              </div>
+              <h3>We got your booking request, Daniel — we'll call you back shortly.</h3>
+              <div class="recv"><span><strong>To:</strong> daniel.m@gmail.com</span><span><strong>Today,</strong> 10:14 AM</span></div>
+            </div>
+            <div class="email-body">
+              <div class="status-row">
+                <div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><strong>Booking received.</strong> A team member will call <strong>(778) 555-0142</strong> within the hour to confirm.</div>
+              </div>
+              <p>Hi Daniel,</p>
+              <p>Thanks for booking with JK Pride. Here's what you sent us:</p>
+              <div class="submission">
+                <div><small>Vehicle</small><strong>2018 Honda Civic Sport</strong></div>
+                <div><small>Service</small><strong>Suspension / steering · Diagnostics</strong></div>
+                <div><small>Issue</small><strong>Knocking sound over bumps, started 2 weeks ago</strong></div>
+                <div><small>Preferred</small><strong>Anytime this week · in English</strong></div>
+                <div><small>Discount</small><strong>5% first-service discount applied</strong></div>
+              </div>
+              <p>One of our techs will call you back to confirm a time and ballpark the repair. <strong>Need it sooner?</strong> Tap below to fast-track your callback.</p>
+              <a class="cta" href="#">📞 Fast-track my callback</a>
+              <p style="margin-top: 14px;">Or call us directly at <strong>(778) 357-1380</strong> — Mon–Sat, 9–6.</p>
+              <p class="signoff">— The JK Pride team<br>1380 Dominion Ave, Port Coquitlam · jkprideauto.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLIDE 3 — INTERNAL EMAIL (TO SHOP) ─── -->
+    <div class="slide">
+      <div class="slide-head">
+        <span class="num">03 / 05</span>
+        <h2>New booking → internal alert (to shop)</h2>
+        <span class="tag">Email · Internal</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid">
+          <div>
+            <h3>What it does</h3>
+            <p>Same form submit also sends a clean, structured alert to the shop with everything needed to call the customer back fast — vehicle, issue, contact info, urgency.</p>
+            <ul>
+              <li>Sent to a shared shop inbox</li>
+              <li>One-click "Call customer" button</li>
+              <li>Vehicle info pre-formatted for parts lookup</li>
+              <li>Color-coded urgency (red = same-day callback)</li>
+            </ul>
+            <div class="legend"><strong>Trigger:</strong> Same form submit, separate template</div>
+          </div>
+          <div class="email">
+            <div class="email-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span class="lbl">shop inbox · service@jkprideauto.com</span></div>
+            <div class="email-meta" style="background: #1a1a1a; color: #fff;">
+              <div class="from">
+                <div class="av" style="background: var(--ink); color: var(--yellow); border-color: var(--yellow);">!</div>
+                <div class="who"><strong style="color: var(--yellow);">NEW BOOKING REQUEST</strong><small style="color: rgba(255,255,255,0.6);">Submitted via website · 10:14 AM</small></div>
+              </div>
+              <h3 style="color: #fff;">Daniel M. · 2018 Honda Civic · Suspension &amp; diagnostics</h3>
+              <div class="recv" style="color: rgba(255,255,255,0.65);"><span style="color: #ff8a4d; font-weight: 700;">⚠ CALLBACK WITHIN 1 HR</span><span><strong style="color: #fff;">Customer prefers:</strong> This week, English</span></div>
+            </div>
+            <div class="email-body">
+              <div class="submission">
+                <div><small>Customer</small><strong>Daniel M.</strong></div>
+                <div><small>Phone</small><strong>(778) 555-0142</strong></div>
+                <div><small>Email</small><strong>daniel.m@gmail.com</strong></div>
+                <div><small>Vehicle</small><strong>2018 Honda Civic Sport</strong></div>
+                <div><small>Service</small><strong>Suspension / steering · Diagnostics</strong></div>
+                <div><small>Notes</small><strong>"Knocking sound over bumps, started 2 weeks ago. Drives fine otherwise."</strong></div>
+                <div><small>Preferred</small><strong>Anytime this week</strong></div>
+                <div><small>Language</small><strong>English</strong></div>
+                <div><small>Source</small><strong>Website book.html · 5% off first-service flag</strong></div>
+              </div>
+              <a class="cta" href="tel:+17785550142">📞 Call (778) 555-0142</a>
+              <a class="cta" style="background:#fff; box-shadow: 3px 3px 0 var(--ink); margin-left: 8px;" href="#">📩 Reply by email</a>
+              <p class="signoff">Auto-generated · JK Pride booking system</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLIDE 4 — POST-CHAT THANK YOU TEXT ─── -->
+    <div class="slide">
+      <div class="slide-head">
+        <span class="num">04 / 05</span>
+        <h2>Chat &amp; SMS thank-you</h2>
+        <span class="tag">SMS · Customer</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid">
+          <div>
+            <h3>What it does</h3>
+            <p>When a customer messages us through the chat widget or texts in for booking, they immediately see a warm, human "got it" — so they're never left wondering if anyone's on the other end.</p>
+            <ul>
+              <li>Friendly, short, no jargon</li>
+              <li>Sets timing expectation (within an hour)</li>
+              <li>Offers a phone number for urgent issues</li>
+              <li>Korean version sent automatically if customer messaged in Korean</li>
+            </ul>
+            <div class="legend"><strong>Trigger:</strong> Chat submit or inbound SMS</div>
+          </div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>10:22</span><span>•••</span></div>
+              <div class="conv-head">
+                <div class="av">JK</div>
+                <div class="meta"><strong>JK Pride Auto</strong><small>(778) 918-0537</small></div>
+              </div>
+              <div class="conv-body">
+                <div class="timestamp">TODAY · 10:18 AM</div>
+                <div class="bubble them">Hi, looking to book a brake job for my Sonata — front pads need replacing. When do you have an opening?</div>
+                <div class="timestamp">10:18 AM</div>
+                <div class="bubble shop">Got it, thank you! 🙏 We've received your message and a team member will call you within the hour to confirm the time and quote.</div>
+                <div class="bubble shop">If it's urgent, you can call us directly at (778) 357-1380 — we'll fast-track you.</div>
+                <div class="bubble shop" style="margin-top: 4px;">In the meantime, you can read about our brake service or browse reviews here:<br>jkprideauto.com/services</div>
+                <div class="timestamp">10:19 AM</div>
+                <div class="bubble them">Perfect, thanks!</div>
+              </div>
+              <div class="input"><span>iMessage</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLIDE 5 — VEHICLE CHECKED IN EMAIL ─── -->
+    <div class="slide">
+      <div class="slide-head">
+        <span class="num">05 / 05</span>
+        <h2>Vehicle checked in → "we have your car" email</h2>
+        <span class="tag">Email · Customer</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid">
+          <div>
+            <h3>What it does</h3>
+            <p>The moment we check a customer's vehicle in (drop-off, walk-in, tow-in), they get an email confirming we have it and what happens next. Reduces "where's my car?" calls and builds trust.</p>
+            <ul>
+              <li>Triggered manually from shop tablet at check-in</li>
+              <li>Confirms vehicle details &amp; expected callback window</li>
+              <li>Direct link to leave a review or call us</li>
+              <li>Cross-sell: "browse other services while you wait"</li>
+            </ul>
+            <div class="legend"><strong>Trigger:</strong> Manual "Checked in" tap from shop tablet</div>
+          </div>
+          <div class="email">
+            <div class="email-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span class="lbl">inbox · daniel.m@gmail.com</span></div>
+            <div class="email-meta">
+              <div class="from">
+                <div class="av">JK</div>
+                <div class="who"><strong>JK Pride Auto Service</strong><small>service@jkprideauto.com</small></div>
+              </div>
+              <h3>We've got your Civic — diagnostic underway 🔧</h3>
+              <div class="recv"><span><strong>To:</strong> daniel.m@gmail.com</span><span><strong>Today,</strong> 11:08 AM</span></div>
+            </div>
+            <div class="email-body">
+              <div class="status-row">
+                <div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><strong>Checked in at 11:05 AM.</strong> Your tech is <strong>James</strong>. Expect a callback by <strong>1:30 PM</strong> with findings.</div>
+              </div>
+              <p>Hi Daniel,</p>
+              <p>Just confirming we've got your <strong>2018 Honda Civic Sport</strong> in the shop. We'll run a full diagnostic on the suspension knock and call you back with what we found, what it'll cost, and how long the repair will take — <strong>before</strong> any work starts.</p>
+              <div class="submission">
+                <div><small>Vehicle</small><strong>2018 Honda Civic Sport · Plate ABC-1234</strong></div>
+                <div><small>Tech</small><strong>James (15+ yrs experience)</strong></div>
+                <div><small>Status</small><strong>Diagnostic in progress</strong></div>
+                <div><small>ETA</small><strong>Callback by 1:30 PM today</strong></div>
+              </div>
+              <p><strong>In the meantime —</strong> have a question, want to fast-track, or remember something else that needs fixing?</p>
+              <a class="cta" href="tel:+17783571380">📞 Call us — fast-track your service</a>
+              <a class="cta" style="background:#fff; box-shadow: 3px 3px 0 var(--ink); margin-left: 8px;" href="services.html">Browse our services</a>
+              <p style="margin-top: 18px;">Thank you for trusting JK Pride. We'll be in touch soon.</p>
+              <p class="signoff">— James &amp; the JK Pride team<br>1380 Dominion Ave, Port Coquitlam · (778) 357-1380<br><span class="kr">한국어 상담 환영합니다</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PRICING (Drivyn.ca — purple brand) ─── -->
+    <div class="slide" style="margin-top: 56px; border-color: #5b2bd6; box-shadow: 6px 6px 0 #5b2bd6;">
+      <div class="slide-head" style="background: linear-gradient(135deg, #2a1454 0%, #5b2bd6 60%, #7c4dff 100%); border-bottom-color: #c5b4ff;">
+        <span class="num" style="color: #c5b4ff;">PRICING</span>
+        <h2>Powered by <span style="color: #c5b4ff;">Drivyn.ca</span> — built for shops like JK Pride.</h2>
+        <span class="tag" style="background: #c5b4ff; color: #2a1454;">2-week free trial</span>
+      </div>
+      <div class="slide-body" style="padding: 0;">
+        <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;">
+
+          <!-- LHS: what's included -->
+          <div style="padding: 36px; border-right: 1.5px solid var(--line); background: #fafaff;">
+            <h3 style="font-size: 22px; margin-bottom: 6px;">What you get.</h3>
+            <p style="margin-bottom: 22px;">Two automated touchpoints that run themselves — so no lead is dropped and no review is forgotten.</p>
+
+            <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line);">
+              <div style="width: 44px; height: 44px; background: #5b2bd6; border: 1.5px solid #2a1454; color: #fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 5h4l2 5-2.5 2a11 11 0 0 0 5 5l2-2.5 5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 6a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <strong style="display:block; font-size: 16px; margin-bottom: 4px;">Missed-call text back</strong>
+                <p style="font-size: 13.5px; margin: 0;">Auto-text every missed call within 30 seconds. Bilingual (EN / 한국어). Recovers ~30% of lost leads.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line);">
+              <div style="width: 44px; height: 44px; background: #5b2bd6; border: 1.5px solid #2a1454; color: #fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4.5 1.5 7-5.5-3.5L6.5 20.5 8 13.5 3 9l6.5-.5L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <strong style="display:block; font-size: 16px; margin-bottom: 4px;">Review automation</strong>
+                <p style="font-size: 13.5px; margin: 0;">Auto-asks every happy customer for a Google review after pickup. More 5-stars, less awkward asking.</p>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; padding: 18px; background: #f1ecff; border: 1.5px dashed #c5b4ff; font-size: 13.5px; line-height: 1.5;">
+              <strong style="display:block; margin-bottom: 6px; color: #2a1454;">Not included:</strong>
+              No AI receptionist, no chatbot fluff. Just the two automations that actually move the needle for an independent shop.
+            </div>
+          </div>
+
+          <!-- RHS: price card -->
+          <div style="padding: 36px; background: linear-gradient(180deg, #2a1454 0%, #1a0a3a 100%); color: #fff; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(124,77,255,0.4) 0%, transparent 70%); pointer-events: none;"></div>
+
+            <span style="display:inline-block; align-self:flex-start; padding: 5px 10px; background: #c5b4ff; color: #2a1454; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 18px; position: relative;">Friend &amp; family rate</span>
+
+            <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; position: relative;">
+              <span style="font-size: 18px; color: #c5b4ff; font-weight: 700;">$</span>
+              <span style="font-size: 72px; font-weight: 800; line-height: 0.9; letter-spacing: -0.03em;">179</span>
+              <span style="font-size: 18px; color: rgba(255,255,255,0.6); margin-left: 4px;">/month</span>
+            </div>
+            <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 22px; position: relative;">Flat monthly. Cancel any time. No long-term contract.</p>
+
+            <ul style="list-style: none; padding: 0; margin: 0 0 24px; position: relative;">
+              <li style="display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(197,180,255,0.25); font-size: 15px; color: #fff;">
+                <span style="color: #c5b4ff; font-weight: 800; font-size: 16px;">✓</span>
+                <span><strong style="font-weight: 700; color: #fff;">$0 setup fee</strong> <span style="color: rgba(255,255,255,0.55); text-decoration: line-through; margin-left: 6px; font-weight: 600;">$500</span></span>
+              </li>
+              <li style="display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(197,180,255,0.25); font-size: 15px; color: #fff;">
+                <span style="color: #c5b4ff; font-weight: 800; font-size: 16px;">✓</span>
+                <span><strong style="font-weight: 700; color: #fff;">2-week free trial</strong> <span style="color: rgba(255,255,255,0.85);">— try it before you pay anything</span></span>
+              </li>
+              <li style="display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(197,180,255,0.25); font-size: 15px; color: #fff;">
+                <span style="color: #c5b4ff; font-weight: 800; font-size: 16px;">✓</span>
+                <span><strong style="font-weight: 700; color: #fff;">Friend &amp; family discount</strong> <span style="color: rgba(255,255,255,0.85);">baked in</span></span>
+              </li>
+              <li style="display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(197,180,255,0.25); font-size: 15px; color: #fff;">
+                <span style="color: #c5b4ff; font-weight: 800; font-size: 16px;">✓</span>
+                <span><strong style="font-weight: 700; color: #fff;">Bilingual templates</strong> <span style="color: rgba(255,255,255,0.85);">— English &amp; 한국어</span></span>
+              </li>
+              <li style="display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(197,180,255,0.25); font-size: 15px; color: #fff;">
+                <span style="color: #c5b4ff; font-weight: 800; font-size: 16px;">✓</span>
+                <span><strong style="font-weight: 700; color: #fff;">Setup &amp; support</strong> <span style="color: rgba(255,255,255,0.85);">— we handle the install</span></span>
+              </li>
+            </ul>
+
+            <a href="#" style="display: block; width: 100%; padding: 14px 22px; background: #7c4dff; color: #fff; border: 2px solid #c5b4ff; box-shadow: 4px 4px 0 #c5b4ff; font-weight: 700; font-size: 15px; text-decoration: none; text-align: center; position: relative; transition: transform 100ms;">Start 2-week free trial →</a>
+            <p style="margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.55); text-align: center; position: relative;">No credit card needed for trial.</p>
+
+            <!-- Drivyn logo -->
+            <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(197,180,255,0.2); display: flex; align-items: center; gap: 12px; position: relative;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 38px; height: 38px; background: linear-gradient(135deg, #7c4dff 0%, #5b2bd6 100%); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 19px; letter-spacing: -0.04em; box-shadow: 0 4px 12px rgba(124,77,255,0.5);">D</div>
+                <div style="line-height: 1.1;">
+                  <strong style="font-size: 18px; letter-spacing: -0.02em; color: #fff;">drivyn<span style="color: #c5b4ff;">.ca</span></strong>
+                  <small style="display: block; font-size: 11px; color: rgba(197,180,255,0.7); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px;">Lead recovery for auto shops</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="margin-top: 36px; background: var(--ink); color: #fff; padding: 36px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow);">
+      <div style="display:flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <span style="display:inline-block; padding: 5px 10px; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px;">The takeaway</span>
+          <h2 style="font-size: 28px; margin-bottom: 10px;">Five touchpoints. Zero dropped leads.</h2>
+          <p style="color: rgba(255,255,255,0.78); font-size: 15px; max-width: 540px; line-height: 1.6;">Every customer who calls, books, texts, or drops off gets a confirmation — automatically. They always know we have them, what's next, and how to fast-track if they need to.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-yellow" href="book.html">See live booking flow</a>
+          <a class="btn btn-ghost" style="color:#fff; border-color:#fff;" href="index.html">Back to site</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a href="index.html" class="logo">
+          <div class="mark">JK</div>
+          <div class="name">JK Pride Auto<small>You drive it · We fix it</small></div>
+        </a>
+        <p class="blurb">Family-run independent auto repair in Port Coquitlam, BC.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>1380 Dominion Ave</li><li>Port Coquitlam, BC</li><li style="margin-top:10px;">Mon–Sat · 9–6</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+17783571380">(778) 357-1380</a></li><li><a href="tel:+17789180537">(778) 918-0537</a></li></ul></div>
+      <div><h4>Service area</h4><ul><li>Port Coquitlam · Coquitlam</li><li>Port Moody · Burnaby</li><li>Maple Ridge · Pitt Meadows</li></ul></div>
+    </div>
+    <div class="copy"><div>© 2026 JK Pride Auto Service.</div><div>You drive it · We fix it · 한국어 가능</div></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="primary" href="tel:+17783571380">📞 Call</a>
+  <a href="book.html">Book</a>
+  <a href="javascript:void(0)" onclick="openChat()">💬 Chat</a>
+</div>
+
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Open chat">
+  <span class="pulse"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat">
+  <div class="chat-head">
+    <div class="av">JK</div>
+    <div class="meta"><strong>JK Pride · Service desk</strong><small>Online · EN / 한국어</small></div>
+    <button class="close-btn" onclick="closeChat()" aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick-replies" id="chatQuickReplies"></div>
+  <form class="chat-input" id="chatForm" onsubmit="return sendChat(event)">
+    <input id="chatInput" placeholder="Type in English or 한국어…" autocomplete="off"/>
+    <button type="submit" aria-label="Send"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-5-5 12-2-5-5-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  </form>
+  <div class="chat-foot">AI-assisted · Bookings confirmed by our team</div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>

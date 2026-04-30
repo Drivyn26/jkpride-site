@@ -1,0 +1,117 @@
+<!-- HEAD partial — copy into each page -->
+<!-- HEADER MARKUP shared across pages -->
+
+<!-- ─── TOPBAR ─── -->
+<div class="topbar">
+  <div class="wrap row">
+    <div class="strip">
+      <span>📍 1380 Dominion Ave, Port Coquitlam</span>
+      <span class="dot">·</span>
+      <span>Mon–Sat · 9–6</span>
+      <span class="dot">·</span>
+      <span class="kr">한국어 가능</span>
+    </div>
+    <div class="strip">
+      <a href="tel:+17783571380">📞 (778) 357-1380</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HEADER ─── -->
+<header class="site">
+  <div class="wrap row">
+    <a href="index.html" class="logo">
+      <div class="mark">JK</div>
+      <div class="name">JK Pride Auto<small>Port Coquitlam · Family-run</small></div>
+    </a>
+    <nav class="main">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="services.html" data-nav="services">Services</a>
+      <a href="reviews.html" data-nav="reviews">Reviews</a>
+      <a href="book.html" data-nav="book">Book</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="tel:+17783571380">Call</a>
+      <a class="btn btn-yellow btn-sm" href="book.html">Book service</a>
+    </div>
+  </div>
+</header>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a href="index.html" class="logo">
+          <div class="mark">JK</div>
+          <div class="name">JK Pride Auto<small>You drive it · We fix it</small></div>
+        </a>
+        <p class="blurb">Family-run independent auto repair in Port Coquitlam, BC. Honest work, fair prices, English & Korean spoken.</p>
+        <p class="kr blurb" style="font-size: 13px; opacity: 0.7;">한국어 상담 환영합니다.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>1380 Dominion Ave</li>
+          <li>Port Coquitlam, BC</li>
+          <li style="margin-top: 10px;">Mon–Sat · 9–6</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+17783571380">(778) 357-1380</a></li>
+          <li><a href="tel:+17789180537">(778) 918-0537</a></li>
+          <li style="margin-top:10px;"><a href="book.html">Book a service</a></li>
+          <li><a href="reviews.html">Customer reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service area</h4>
+        <ul>
+          <li>Port Coquitlam · Coquitlam</li>
+          <li>Port Moody · Burnaby</li>
+          <li>Maple Ridge · Pitt Meadows</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <div>© 2026 JK Pride Auto Service.</div>
+      <div>You drive it · We fix it · 한국어 가능</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BAR -->
+<div class="mobile-bar">
+  <a class="primary" href="tel:+17783571380">📞 Call</a>
+  <a href="book.html">Book</a>
+  <a href="javascript:void(0)" onclick="openChat()">💬 Chat</a>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Open chat">
+  <span class="pulse"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat">
+  <div class="chat-head">
+    <div class="av">JK</div>
+    <div class="meta"><strong>JK Pride · Service desk</strong><small>Online · EN / 한국어</small></div>
+    <button class="close-btn" onclick="closeChat()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick-replies" id="chatQuickReplies"></div>
+  <form class="chat-input" id="chatForm" onsubmit="return sendChat(event)">
+    <input id="chatInput" placeholder="Type in English or 한국어…" autocomplete="off"/>
+    <button type="submit" aria-label="Send">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-5-5 12-2-5-5-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+  <div class="chat-foot">AI-assisted · Bookings confirmed by our team</div>
+</div>
