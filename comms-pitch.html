@@ -44,7 +44,7 @@
     background: var(--yellow); color: var(--ink); padding: 5px 10px;
   }
   .slide-body { padding: 36px; }
-  .slide-body .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start; }
+  .slide-body .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
   .slide-body h3 { font-size: 18px; margin-bottom: 8px; }
   .slide-body p { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; margin-bottom: 12px; }
   .slide-body ul { list-style: none; padding: 0; margin: 12px 0 0; }
@@ -192,13 +192,13 @@
     margin: 14px 0;
     font-size: 13.5px;
   }
-  .email-body .submission div { display: flex; padding: 4px 0; }
+  .email-body .submission div { display: flex; gap: 10px; padding: 4px 0; }
   .email-body .submission div small {
     width: 110px; flex-shrink: 0;
     font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
     color: var(--dim); font-size: 11px; padding-top: 2px;
   }
-  .email-body .submission div strong { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+  .email-body .submission div strong { color: var(--ink); font-weight: 600; font-size: 13.5px; min-width: 0; }
   .email-body .signoff { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
   .email-body .status-row {
     display: flex; gap: 8px; align-items: center;
@@ -220,9 +220,78 @@
   }
   .legend strong { color: var(--ink); font-weight: 700; }
 
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .pricing-left {
+    padding: 36px;
+    border-right: 1.5px solid var(--line);
+    background: #fafaff;
+  }
+  .pricing-right {
+    padding: 36px;
+    background: linear-gradient(180deg, #2a1454 0%, #1a0a3a 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .wrapup {
+    margin-top: 36px;
+    background: var(--ink);
+    color: #fff;
+    padding: 36px;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--yellow);
+  }
+  .wrapup-row {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .wrapup-copy {
+    flex: 1;
+    min-width: 280px;
+  }
+
   @media (max-width: 980px) {
+    .slide-head { padding: 20px 22px; }
+    .slide-head h2 { font-size: 22px; min-width: 0; }
     .slide-body { padding: 24px; }
-    .slide-body .grid { grid-template-columns: 1fr; gap: 28px; }
+    .slide-body .grid,
+    .pricing-grid { grid-template-columns: 1fr; gap: 28px; }
+    .pricing-left,
+    .pricing-right { padding: 24px; }
+    .pricing-left { border-right: 0; border-bottom: 1.5px solid var(--line); }
+    .wrapup { padding: 28px 24px; }
+  }
+
+  @media (max-width: 640px) {
+    .deck-wrap { padding: 32px 0 56px; }
+    .deck-intro p { font-size: 15px; }
+    .slide { box-shadow: 4px 4px 0 var(--ink); }
+    .slide-head { padding: 18px; }
+    .slide-head .num,
+    .slide-head .tag { font-size: 10px; }
+    .slide-head h2 { font-size: 20px; }
+    .slide-body { padding: 18px; }
+    .phone { max-width: 100%; padding: 10px; border-radius: 28px; }
+    .phone .screen { height: 500px; border-radius: 22px; }
+    .email-meta,
+    .email-body { padding-left: 18px; padding-right: 18px; }
+    .email-body .submission { padding: 14px; }
+    .email-body .submission div { flex-direction: column; gap: 2px; }
+    .email-body .submission div small { width: auto; padding-top: 0; }
+    .email-body .cta { display: block; width: 100%; text-align: center; margin-right: 0; }
+    .wrapup { box-shadow: 4px 4px 0 var(--yellow); }
+    .wrapup-row { align-items: flex-start; }
+    .wrapup-copy { min-width: 0; }
+    .wrapup .btn { width: 100%; justify-content: center; }
   }
 </style>
 </head>
@@ -525,10 +594,10 @@
         <span class="tag" style="background: #c5b4ff; color: #2a1454;">2-week free trial</span>
       </div>
       <div class="slide-body" style="padding: 0;">
-        <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;">
+        <div class="pricing-grid">
 
           <!-- LHS: what's included -->
-          <div style="padding: 36px; border-right: 1.5px solid var(--line); background: #fafaff;">
+          <div class="pricing-left">
             <h3 style="font-size: 22px; margin-bottom: 6px;">What you get.</h3>
             <p style="margin-bottom: 22px;">Two automated touchpoints that run themselves — so no lead is dropped and no review is forgotten.</p>
 
@@ -559,7 +628,7 @@
           </div>
 
           <!-- RHS: price card -->
-          <div style="padding: 36px; background: linear-gradient(180deg, #2a1454 0%, #1a0a3a 100%); color: #fff; display: flex; flex-direction: column; position: relative; overflow: hidden;">
+          <div class="pricing-right">
             <div style="position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(124,77,255,0.4) 0%, transparent 70%); pointer-events: none;"></div>
 
             <span style="display:inline-block; align-self:flex-start; padding: 5px 10px; background: #c5b4ff; color: #2a1454; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 18px; position: relative;">Friend &amp; family rate</span>
@@ -613,9 +682,9 @@
     </div>
 
     <!-- Wrap-up -->
-    <div style="margin-top: 36px; background: var(--ink); color: #fff; padding: 36px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow);">
-      <div style="display:flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 280px;">
+    <div class="wrapup">
+      <div class="wrapup-row">
+        <div class="wrapup-copy">
           <span style="display:inline-block; padding: 5px 10px; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px;">The takeaway</span>
           <h2 style="font-size: 28px; margin-bottom: 10px;">Five touchpoints. Zero dropped leads.</h2>
           <p style="color: rgba(255,255,255,0.78); font-size: 15px; max-width: 540px; line-height: 1.6;">Every customer who calls, books, texts, or drops off gets a confirmation — automatically. They always know we have them, what's next, and how to fast-track if they need to.</p>
